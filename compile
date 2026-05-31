@@ -1,0 +1,3 @@
+javac -d bin Main.java */*.java
+
+java -cp bin Main.java
