@@ -421,13 +421,28 @@ public class Simplexe {
         return true; // aucune ligne possible => non borné
     }
 
+    public double[] inverserObjectif(double[] objectif) {
+        double[] inverse = new double[objectif.length];
+        for (int i = 0; i < objectif.length; i++) {
+            inverse[i] = -objectif[i];
+        }
+        return inverse;
+    }
+
+    public void supprimerLignePhase1(TableauSimplexe t) {
+        double[][] ancienne = t.getMatrice();
+        int nbLignes = ancienne.length - 1; // retire la dernière ligne (ligne W)
+        double[][] nouvelle = new double[nbLignes][];
+        System.arraycopy(ancienne, 0, nouvelle, 0, nbLignes);
+        t.setMatrice(nouvelle);
+    }
+
     public void resoudreSimplexe(TableauSimplexe t) {
 
         while (true) {
 
             int colonneEntrante = trouverColonneEntrante(t);
 
-            // ✅ CAS 1 : OPTIMUM
             if (colonneEntrante == -1) {
                 System.out.println("OPTIMUM ATTEINT");
                 return; // STOP TOTAL
@@ -467,7 +482,7 @@ public class Simplexe {
 
             System.out.println(variable + " = " + valeur);
         }
-        double z = -t.getMatrice()[t.getMatrice().length - 1][colonneB];
+        double z = t.getMatrice()[t.getMatrice().length - 1][colonneB];
         System.out.println("Z = " + z);
     }
 
