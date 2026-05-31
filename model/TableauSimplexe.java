@@ -3,11 +3,8 @@ package model;
 import java.util.List;
 
 public class TableauSimplexe {
-
     private double[][] matrice;
-
     private List<String> variables;
-
     private List<String> base;
 
     public TableauSimplexe(double[][] matrice, List<String> variables, List<String> base) {
