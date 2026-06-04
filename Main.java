@@ -59,38 +59,20 @@ public class Main {
         // s.afficherSolution(ts);
 
         // --------- exemple 2 phase
-        // String foncObjectif2 = "2x+3y";
-
-        // String[] contraintes2 = {
-        //         "x+y>=4",
-        //         "x+2y<=6"
-        // };
 
         String foncObjectif2 = "5x+4y";
-
-        // String[] contraintes2 = {
-        //     "3x+2y<=12",
-        //     "x+2y<=6"
-        // };
 
         String[] contraintes2 = {
             "3x+2y<=12",
             "x+2y<=6",
-            "0x+y>=1"   
+            "0x+y<=1"   
         };
 
-        // String foncObjectif2 = "2x+y";
-
         // String[] contraintes2 = {
-        // "x+y>=5",
-        // "2x+y>=8"
-        // };
-
-        // String foncObjectif2 = "x+y";
-
-        // String[] contraintes2 = {
-        // "x+y>=10",
-        // "2x+y<=5"
+        //     "3x+2y<=12",
+        //     "x+2y<=6",
+        //     "0x+y<=1",
+        //     "x+0y<=3"    
         // };
 
         List<String> variables = s.trouverVariables(foncObjectif2, contraintes2);
@@ -102,35 +84,41 @@ public class Main {
         // Standardisation
         TableauSimplexe tableau = s.standardiser(variables, listeContraintes);
 
-        // PHASE 1
-        s.construirePhase1(tableau);
-        // s.afficherTableau(tableau);
-
-        s.canoniserPhase1(tableau);
-        // s.afficherTableau(tableau);
-
-        s.resoudreSimplexe(tableau);
-        // s.afficherTableau(tableau);
-
-        if (!s.estRealisable(tableau)) {
-            System.out.println("Pas de solution réalisable");
-            return;
+        // Vérification du type de simplexe (1 ou 2 phases)
+        boolean deuxPhases = false;
+        for (Contrainte c : listeContraintes) {
+            if (c.getOperateur().equals(">=") || c.getOperateur().equals("=")) {
+                deuxPhases = true;
+                break;
+            }
         }
 
-        // PHASE 2
-        s.supprimerLignePhase1(tableau);
-        s.supprimerArtificielles(tableau);
-        s.nettoyerBasePhase2(tableau);
-        // s.afficherTableau(tableau);
+        if (deuxPhases) {
+            System.out.println("--- Méthode des Deux Phases ---");
+            // PHASE 1
+            s.construirePhase1(tableau);
+            s.canoniserPhase1(tableau);
+            s.resoudreSimplexe(tableau);
 
-        // double[] objectifInverse = s.inverserObjectif(objectif);
-        s.ajouterLigneObjectif(tableau, objectif);
-        // s.afficherTableau(tableau);
+            if (!s.estRealisable(tableau)) {
+                System.out.println("Pas de solution réalisable");
+                return;
+            }
 
-        s.canoniserPhase2(tableau);
-        // s.afficherTableau(tableau);
+            // PHASE 2
+            s.supprimerLignePhase1(tableau);
+            s.supprimerArtificielles(tableau);
+            s.nettoyerBasePhase2(tableau);
 
-        s.resoudreSimplexe(tableau);
+            s.ajouterLigneObjectif(tableau, objectif);
+            s.canoniserPhase2(tableau);
+            s.resoudreSimplexe(tableau);
+        } else {
+            System.out.println("--- Méthode Simplexe Standard (1 Phase) ---");
+            s.ajouterLigneObjectif(tableau, objectif);
+            s.resoudreSimplexe(tableau);
+        }
+
         s.afficherSolution(tableau);
 
         MainFrame mf = new MainFrame();

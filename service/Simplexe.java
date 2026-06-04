@@ -449,7 +449,7 @@ public class Simplexe {
             }
 
             if (estNonBorne(t, colonneEntrante)) {
-                System.out.println("❌ PROBLÈME NON BORNÉ");
+                System.out.println("!! PROBLÈME NON BORNÉ !!");
                 return;
             }
             int ligneSortante = trouverLigneSortante(t, colonneEntrante);
@@ -483,7 +483,7 @@ public class Simplexe {
             System.out.println(variable + " = " + valeur);
         }
         double z = t.getMatrice()[t.getMatrice().length - 1][colonneB];
-        System.out.println("Z = " + (z));
+        System.out.println("Z = " + (-z));
     }
 
     // --------------------------------
