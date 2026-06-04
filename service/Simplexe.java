@@ -56,7 +56,7 @@ public class Simplexe {
                 continue;
             }
 
-            Matcher m = Pattern.compile("([+-]?\\d*)([a-zA-Z]+)")
+            Matcher m = Pattern.compile("([+-]?\\d*\\.?\\d*)([a-zA-Z]+)")
                     .matcher(terme);
 
             if (!m.matches()) {
@@ -483,7 +483,7 @@ public class Simplexe {
             System.out.println(variable + " = " + valeur);
         }
         double z = t.getMatrice()[t.getMatrice().length - 1][colonneB];
-        System.out.println("Z = " + z);
+        System.out.println("Z = " + (z));
     }
 
     // --------------------------------

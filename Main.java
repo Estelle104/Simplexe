@@ -9,51 +9,53 @@ public class Main {
     public static void main(String[] args) {
         Simplexe s = new Simplexe();
 
-        String foncObjective = "3x+5y";
+        // String foncObjective = "5x+4y";
 
-        String[] contraintes = {
-        "x+2y<=8",
-        "3x+2y<=12"
-        };
+        // String[] contraintes = {
+        //     "3x+2y<=12",
+        //     "x+2y<=6",
+        //     "0x+y<=1",
+        //     "x+0y<=3"    
+        // };
 
-        List<String> variable = s.trouverVariables(foncObjective, contraintes);
+        // List<String> variable = s.trouverVariables(foncObjective, contraintes);
 
-        System.out.println("Variables : " + variable);
+        // System.out.println("Variables : " + variable);
 
-        double[] coeffOjectif = s.parseFonctionObjectif(foncObjective, variable);
+        // double[] coeffOjectif = s.parseFonctionObjectif(foncObjective, variable);
 
-        List<Contrainte> listContrainte = s.parseContraintes(contraintes, variable);
+        // List<Contrainte> listContrainte = s.parseContraintes(contraintes, variable);
 
-        System.out.println("Fonction Objectif : " + coeffOjectif[1]);
-        System.out.println("----------------");
-        System.out.println("Coefficients de contraintes: ");
-        for (Contrainte c : listContrainte) {
-        System.out.println(c.getCoefficients()[1]);
-        }
+        // System.out.println("Fonction Objectif : " + coeffOjectif[1]);
+        // System.out.println("----------------");
+        // System.out.println("Coefficients de contraintes: ");
+        // for (Contrainte c : listContrainte) {
+        // System.out.println(c.getCoefficients()[1]);
+        // }
 
-        TableauSimplexe ts = s.standardiser(variable, listContrainte);
-        System.out.println("----------------");
-        System.out.println("Tableau Simplexe : ");
-        for (int i = 0; i < ts.getMatrice().length; i++) {
-        for (int j = 0; j < ts.getMatrice()[0].length; j++) {
-        System.out.print(ts.getMatrice()[i][j] + " | ");
-        }
-        System.out.println();
-        }
+        // TableauSimplexe ts = s.standardiser(variable, listContrainte);
+        // System.out.println("----------------");
+        // System.out.println("Tableau Simplexe : ");
+        // for (int i = 0; i < ts.getMatrice().length; i++) {
+        // for (int j = 0; j < ts.getMatrice()[0].length; j++) {
+        // System.out.print(ts.getMatrice()[i][j] + " | ");
+        // }
+        // System.out.println();
+        // }
 
-        s.ajouterLigneObjectif(ts, coeffOjectif);
-        System.out.println("----------------");
-        System.out.println("Tableau Simplexe avec la ligne objectif : ");
-        for (int i = 0; i < ts.getMatrice().length; i++) {
-        for (int j = 0; j < ts.getMatrice()[0].length; j++) {
-        System.out.print(ts.getMatrice()[i][j] + " | ");
-        }
-        System.out.println();
-        }
+        // s.ajouterLigneObjectif(ts, coeffOjectif);
+        // System.out.println("----------------");
+        // System.out.println("Tableau Simplexe avec la ligne objectif : ");
+        // for (int i = 0; i < ts.getMatrice().length; i++) {
+        // for (int j = 0; j < ts.getMatrice()[0].length; j++) {
+        // System.out.print(ts.getMatrice()[i][j] + " | ");
+        // }
+        // System.out.println();
+        // }
 
-        s.resoudreSimplexe(ts);
+        // s.resoudreSimplexe(ts);
 
-        s.afficherSolution(ts);
+        // s.afficherSolution(ts);
 
         // --------- exemple 2 phase
         // String foncObjectif2 = "2x+3y";
@@ -63,11 +65,17 @@ public class Main {
         //         "x+2y<=6"
         // };
 
-        String foncObjectif2 = "3x+2y";
+        String foncObjectif2 = "5x+4y";
+
+        // String[] contraintes2 = {
+        //     "3x+2y<=12",
+        //     "x+2y<=6"
+        // };
 
         String[] contraintes2 = {
-        "x+y=4",
-        "x+2y<=6"
+            "3x+2y<=12",
+            "x+2y<=6",
+            "0x+y>=1"   
         };
 
         // String foncObjectif2 = "2x+y";
@@ -95,9 +103,13 @@ public class Main {
 
         // PHASE 1
         s.construirePhase1(tableau);
+        // s.afficherTableau(tableau);
+
         s.canoniserPhase1(tableau);
-        s.afficherTableau(tableau);
+        // s.afficherTableau(tableau);
+
         s.resoudreSimplexe(tableau);
+        // s.afficherTableau(tableau);
 
         if (!s.estRealisable(tableau)) {
             System.out.println("Pas de solution réalisable");
@@ -108,11 +120,15 @@ public class Main {
         s.supprimerLignePhase1(tableau);
         s.supprimerArtificielles(tableau);
         s.nettoyerBasePhase2(tableau);
+        // s.afficherTableau(tableau);
 
-        double[] objectifInverse = s.inverserObjectif(objectif);
-        s.ajouterLigneObjectif(tableau, objectifInverse);
+        // double[] objectifInverse = s.inverserObjectif(objectif);
+        s.ajouterLigneObjectif(tableau, objectif);
+        // s.afficherTableau(tableau);
 
         s.canoniserPhase2(tableau);
+        // s.afficherTableau(tableau);
+
         s.resoudreSimplexe(tableau);
         s.afficherSolution(tableau);
 
