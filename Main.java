@@ -1,6 +1,7 @@
 import java.util.ArrayList;
 import java.util.List;
 
+import affichage.MainFrame;
 import model.Contrainte;
 import model.TableauSimplexe;
 import service.Simplexe;
@@ -131,6 +132,9 @@ public class Main {
 
         s.resoudreSimplexe(tableau);
         s.afficherSolution(tableau);
+
+        MainFrame mf = new MainFrame();
+        
 
     }
 }
